@@ -70,21 +70,21 @@ export default function Home() {
   return (
     <div className="mx-auto min-h-screen max-w-md pb-12">
       {/* ── 封面 ── */}
-      <header className="px-6 pb-8 pt-10">
+      <header className="px-6 pb-3 pt-4">
         <div className="border-2 border-ink p-1.5">
-          <div className="border border-ink/30 px-6 py-10 text-center">
+          <div className="border border-ink/30 px-6 py-3 text-center">
             <p className="text-xs font-bold tracking-[0.6em] text-seal">旅行手冊</p>
             <p className="mt-1 text-[15px] tracking-[0.3em] text-ink-muted">
               TRAVEL HANDBOOK
             </p>
-            <h1 className="mt-5 text-3xl font-bold leading-snug">{trip.title}</h1>
+            <h1 className="mt-2 text-2xl font-bold leading-snug">{trip.title}</h1>
             {trip.subtitle && (
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 {trip.subtitle}
               </p>
             )}
-            <div className="mx-auto mt-6 h-px w-16 bg-seal" />
-            <p className="mt-4 text-sm font-medium">
+            <div className="mx-auto mt-3 h-px w-16 bg-seal" />
+            <p className="mt-2 text-sm font-medium">
               {trip.startDate} — {trip.endDate}
             </p>
             <p className="mt-1 text-xs text-ink-muted">共 {days.length} 天</p>
