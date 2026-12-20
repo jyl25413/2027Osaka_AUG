@@ -42,23 +42,22 @@ export default function ShortcutBar({ days, today }) {
 
   return (
     <div className="sticky top-0 z-40 border-b border-paper-border bg-paper/95 backdrop-blur">
-      <div className="flex items-stretch gap-2 px-3 py-3">
-        {/* 左邊固定三顆 */}
-        <div className="flex shrink-0 items-stretch gap-2">
+      <div className="flex flex-col gap-2 px-3 py-3">
+        {/* 上列固定三顆 */}
+        <div className="flex items-stretch gap-2">
           {FIXED.map((b) => (
             <button
               key={b.id}
               onClick={() => scrollToId(b.id)}
-              className="flex w-[64px] flex-col items-center justify-center rounded-2xl border border-paper-border bg-paper-card py-2.5 active:bg-paper"
+              className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-paper-border bg-paper-card py-2.5 active:bg-paper"
             >
               <span className="text-[20px] leading-none">{b.icon}</span>
               <span className="mt-1 text-[13px] font-bold leading-none">{b.label}</span>
             </button>
           ))}
         </div>
-        <div className="w-px shrink-0 bg-paper-border" />
-        {/* 右邊日期膠囊（左右捲動） */}
-        <div className="flex flex-1 items-stretch gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* 下列日期膠囊（左右捲動） */}
+        <div className="flex items-stretch gap-2 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {days.map((day) => {
             const [, m, d] = day.date.split('-').map(Number)
             const wd = WEEKDAYS[new Date(day.date + 'T12:00:00').getDay()]
