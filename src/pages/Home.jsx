@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import itinerary from '../data/itinerary.js'
 import DayCard from '../components/DayCard.jsx'
+import ShortcutBar, { ExpenseSummary } from '../components/ShortcutBar.jsx'
 import {
   hasPassword,
   setPassword,
@@ -90,9 +91,68 @@ export default function Home() {
           </div>
         </div>
       </header>
+      <ShortcutBar days={days} today={today} />
 
       {/* ── 目錄 ── */}
       <main className="px-6">
+        <ExpenseSummary
+          lines={[
+            { label: '機票（2 人來回）', value: 'TWD 14,871' },
+            { label: 'Airbnb 4 晚（7/30 扣款）', value: 'TWD 4,991.97' },
+            { label: '東橫 INN 1 晚（到店付）', value: '¥10,260' },
+          ]}
+          note="依站內資料：去程 TWD 10,101＋回程 TWD 4,770（花費記錄 seed）；住宿金額見每日行程備註。完整記帳見「目前花費」。"
+        />
+
+        <section id="flights" className="mb-4 scroll-mt-20 overflow-hidden rounded-2xl border border-paper-border bg-paper-card shadow-sm">
+          <div className="flex items-baseline justify-between px-4 pt-4">
+            <h3 className="text-base font-bold">✈️ 航班總覽</h3>
+            <span className="text-[15px] tracking-[0.3em] text-ink-muted">FLIGHTS</span>
+          </div>
+          <ul className="divide-y divide-paper-border px-4 pb-4 pt-2">
+            <li className="py-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm font-bold">8/12 泰國獅航 SL396</span>
+                <span className="shrink-0 text-sm font-bold text-seal">08:55 → 12:30</span>
+              </div>
+              <p className="mt-0.5 text-sm text-ink-muted">桃園 T1 → 關西 T1・訂位代號 WQTBTQ</p>
+            </li>
+            <li className="py-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm font-bold">8/17 亞航 AK177</span>
+                <span className="shrink-0 text-sm font-bold text-seal">20:55 → 23:15</span>
+              </div>
+              <p className="mt-0.5 text-sm text-ink-muted">關西 T1 → 桃園 T1・訂位代號 YJQ6SK</p>
+            </li>
+          </ul>
+        </section>
+
+        <section id="hotels" className="mb-8 scroll-mt-20 overflow-hidden rounded-2xl border border-paper-border bg-paper-card shadow-sm">
+          <div className="flex items-baseline justify-between px-4 pt-4">
+            <h3 className="text-base font-bold">🏨 住宿總覽</h3>
+            <span className="text-[15px] tracking-[0.3em] text-ink-muted">HOTELS</span>
+          </div>
+          <ul className="divide-y divide-paper-border px-4 pb-4 pt-2">
+            <li className="py-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm font-bold">Airbnb・西成區（202 號房）</span>
+                <span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-seal">8/12–8/16</span>
+              </div>
+              <p className="mt-0.5 text-sm text-ink-muted">4 晚 TWD 4,991.97（7/30 扣款）・訂單 HMWESKXC2E</p>
+            </li>
+            <li className="py-2.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm font-bold">東橫 INN 大阪難波西</span>
+                <span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-seal">8/16–8/17</span>
+              </div>
+              <p className="mt-0.5 text-sm text-ink-muted">1 晚 Twin 雙床含早餐 ¥10,260 到店付・確認號碼 6133532</p>
+              <a href="tel:06-4397-1045" className="mt-0.5 inline-block text-xs font-bold text-seal underline underline-offset-2">
+                📞 06-4397-1045
+              </a>
+            </li>
+          </ul>
+        </section>
+
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-lg font-bold">每日行程</h2>
           <span className="text-[15px] tracking-[0.3em] text-ink-muted">ITINERARY</span>
